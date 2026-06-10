@@ -1,0 +1,30 @@
+{
+  "name": "enhance-webpack-mf-wds4-smoke",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:production": "WDS4_PRODUCTION_BUILD=1 webpack --config remote/webpack.config.js && WDS4_PRODUCTION_BUILD=1 webpack --config host/webpack.config.js",
+    "backend": "bun backend.js",
+    "host": "webpack serve --config host/webpack.config.js --host ${HOST_BIND_HOST:-127.0.0.1} --port ${HOST_PORT:-7721}",
+    "remote": "webpack serve --config remote/webpack.config.js --host ${REMOTE_BIND_HOST:-127.0.0.1} --port ${REMOTE_PORT:-7722}",
+    "production-host": "bun scripts/production-static-server.mjs host",
+    "production-remote": "bun scripts/production-static-server.mjs remote",
+    "open-playground": "bun scripts/open-playground.mjs",
+    "stop-playground": "bun scripts/stop-playground.mjs",
+    "smoke:wds4-direct-dev": "bun scripts/wds4-direct-dev-smoke.mjs",
+    "smoke:wds4-production-hijack": "bun scripts/wds4-production-hijack-smoke.mjs"
+  },
+  "dependencies": {
+    "@babel/core": "7.24.0",
+    "@babel/preset-react": "7.23.3",
+    "babel-loader": "9.1.3",
+    "css-loader": "6.8.1",
+    "html-webpack-plugin": "5.5.3",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "style-loader": "3.3.3",
+    "webpack": "5.88.2",
+    "webpack-cli": "5.1.4",
+    "webpack-dev-server": "4.15.2"
+  }
+}
